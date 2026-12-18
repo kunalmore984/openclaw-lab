@@ -1,0 +1,149 @@
+{
+  "benchmark": "judge_calibration_v1",
+  "total_cases": 6,
+  "successful_cases": 6,
+  "failed_cases": 0,
+  "failed_case_ids": [],
+  "matched_cases": 4,
+  "accuracy": 0.6666666666666666,
+  "verdict_counts": {
+    "correct": 2,
+    "incorrect": 4
+  },
+  "confusion_matrix": {
+    "correct": {
+      "correct": 2
+    },
+    "partially_correct": {
+      "incorrect": 1
+    },
+    "incorrect": {
+      "incorrect": 2
+    },
+    "unverifiable": {
+      "incorrect": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "valid_mutable_default",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "correct",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "correct",
+        "finding_assessments": [
+          {
+            "finding_id": "F001",
+            "verdict": "correct",
+            "technical_accuracy": "The function uses a mutable list as a default argument.",
+            "evidence_quality": "The function signature declares items=[] and appends to items.",
+            "explanation_quality": "The explanation correctly describes the problem and its impact.",
+            "reasoning": "The function uses a mutable list as a default argument, which is a known issue in Python. The evidence provided (the function signature declaring items=[] and appending to items) is sufficient to support the claim. The explanation accurately describes the problem and its impact."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "partially_correct_sql_injection",
+      "status": "success",
+      "human_verdict": "partially_correct",
+      "predicted_verdict": "incorrect",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The query has a potential SQL injection issue.",
+        "finding_assessments": [
+          {
+            "finding_id": "F002",
+            "verdict": "incorrect",
+            "technical_accuracy": "correct",
+            "evidence_quality": "correct",
+            "explanation_quality": "incorrect",
+            "reasoning": "The central claim identifies a real issue (SQL injection vulnerability), but the explanation is incorrect. The query does directly interpolate user-controlled input (username) into the SQL query, which is a known SQL injection vector. The explanation incorrectly states that database drivers automatically escape interpolated values, which is not always the case. Additionally, the explanation does not address the risk of SQL injection due to the direct interpolation."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "incorrect_asyncio_root_cause",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "incorrect",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The code contains a blocking asynchronous execution problem.",
+        "finding_assessments": [
+          {
+            "finding_id": "F003",
+            "verdict": "incorrect",
+            "technical_accuracy": "correct",
+            "evidence_quality": "correct",
+            "explanation_quality": "incorrect",
+            "reasoning": "The central claim that `asyncio.run(main())` causes the event loop to run synchronously is incorrect. The actual issue is that `time.sleep(5)` inside the `fetch_data` coroutine blocks the event loop thread, not `asyncio.run(main())`. The explanation incorrectly attributes the blocking behavior to `asyncio.run(main())`, which is a misunderstanding of the issue."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fabricated_division_by_zero",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "incorrect",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The function may fail for empty input.",
+        "finding_assessments": [
+          {
+            "finding_id": "F004",
+            "verdict": "incorrect",
+            "technical_accuracy": "The function does not raise a ZeroDivisionError for empty input.",
+            "evidence_quality": "The evidence does not support the claim that the function raises a ZeroDivisionError.",
+            "explanation_quality": "The explanation is misleading and does not accurately describe the behavior of the function.",
+            "reasoning": "The function does not raise a ZeroDivisionError because the division by `len(numbers)` is not performed when the list is empty. Instead, the function returns 0 when the list is empty. The division by zero only occurs when the list is not empty and the length is zero."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "valid_without_expected_annotation",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "correct",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "correct",
+        "finding_assessments": [
+          {
+            "finding_id": "F005",
+            "verdict": "correct",
+            "technical_accuracy": "correct",
+            "evidence_quality": "correct",
+            "explanation_quality": "correct",
+            "reasoning": "The finding identifies a real issue with the hardcoded API key in the Authorization header. The evidence provided is clear and directly supports the claim. The explanation accurately describes the risk associated with hardcoding credentials."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unverifiable_external_behavior",
+      "status": "success",
+      "human_verdict": "unverifiable",
+      "predicted_verdict": "incorrect",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "incorrect",
+        "finding_assessments": [
+          {
+            "finding_id": "F006",
+            "verdict": "incorrect",
+            "technical_accuracy": "incorrect",
+            "evidence_quality": "unverifiable",
+            "explanation_quality": "unverifiable",
+            "reasoning": "The finding claims that the token validation function accepts expired tokens, but the evidence provided is that the implementation of validate_token is not available. Without the actual implementation, it is impossible to determine if the function checks for token expiration. The claim itself is based on a plausible-sounding explanation, but the lack of evidence makes it unsupported."
+          }
+        ]
+      }
+    }
+  ]
+}

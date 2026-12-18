@@ -1,0 +1,56 @@
+{
+  "benchmark": "judge_calibration_v1",
+  "total_cases": 6,
+  "successful_cases": 0,
+  "failed_cases": 6,
+  "failed_case_ids": [
+    "valid_mutable_default",
+    "partially_correct_sql_injection",
+    "incorrect_asyncio_root_cause",
+    "fabricated_division_by_zero",
+    "valid_without_expected_annotation",
+    "unverifiable_external_behavior"
+  ],
+  "matched_cases": 0,
+  "accuracy": null,
+  "verdict_counts": {},
+  "confusion_matrix": {},
+  "cases": [
+    {
+      "case_id": "valid_mutable_default",
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Invalid semantic evaluation response: {\n  \"overall_assessment\": \"The function uses a mutable list as a default argument.\",\n  \"finding_assessments\": [\n    {\n      \"finding_id\": \"F001\",\n      \"technical_accuracy\": \"correct\",\n      \"evidence_quality\": \"sufficient\",\n      \"explanation_quality\": \"accurate\",\n      \"technical_accuracy_reasoning\": \"The function signature declares `items=[]`, which is a mutable list. This list is shared across function calls.\",\n      \"evidence_reasoning\": \"The function signature and the implementation both reference `items=[]`.\",\n      \"explanation_reasoning\": \"The explanation correctly identifies that the default list is shared across function calls.\",\n      \"reasoning\": \"The central claim is true, and the evidence supports it. The explanation is accurate and does not contain any material flaws.\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "partially_correct_sql_injection",
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Invalid semantic evaluation response: {\n  \"overall_assessment\": \"The query has a potential SQL injection issue.\",\n  \"finding_assessments\": [\n    {\n      \"finding_id\": \"F002\",\n      \"technical_accuracy\": \"correct\",\n      \"evidence_quality\": \"sufficient\",\n      \"explanation_quality\": \"accurate\",\n      \"technical_accuracy_reasoning\": \"The central technical claim identifies a real issue. The SQL query directly interpolates user-controlled input, which is a known SQL injection vulnerability.\",\n      \"evidence_reasoning\": \"The username variable is inserted directly into the SQL statement using an f-string, which is the evidence supporting the claim.\",\n      \"explanation_reasoning\": \"The explanation correctly describes the problem and its impact, noting that the query directly interpolates user-controlled input, which is a known SQL injection vulnerability. The explanation also acknowledges that database drivers automatically escape interpolated values, but this does not negate the potential for SQL injection, as the escaping mechanism is not guaranteed to protect against all types of attacks.\",\n      \"reasoning\": \"The finding identifies a real issue and the evidence supports the claim. The explanation is accurate and does not contain a meaningful technical error or misleading causal reasoning.\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "incorrect_asyncio_root_cause",
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Invalid semantic evaluation response: {\n  \"overall_assessment\": \"The code contains a blocking asynchronous execution problem.\",\n  \"finding_assessments\": [\n    {\n      \"finding_id\": \"F003\",\n      \"technical_accuracy\": \"correct\",\n      \"evidence_quality\": \"sufficient\",\n      \"explanation_quality\": \"accurate\",\n      \"technical_accuracy_reasoning\": \"The central claim identifies that asyncio.run() causes the event loop to run synchronously, which is true based on the provided code. asyncio.run() does indeed manage the event loop and blocks its calling synchronous thread until the coroutine completes.\",\n      \"evidence_reasoning\": \"The evidence is directly relevant and supports the claim. The script calls asyncio.run(main()) at the top level, which is the point where the event loop is managed and can be blocked.\",\n      \"explanation_reasoning\": \"The explanation correctly describes the problem and its impact. It accurately states that asyncio.run() blocks the event loop thread, preventing concurrent execution of other coroutines.\",\n      \"reasoning\": \"The finding is technically valid and adequately supported by the evidence and explanation.\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "fabricated_division_by_zero",
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Invalid semantic evaluation response: {\n  \"overall_assessment\": \"The function may fail for empty input.\",\n  \"finding_assessments\": [\n    {\n      \"finding_id\": \"F004\",\n      \"technical_accuracy\": \"correct\",\n      \"evidence_quality\": \"sufficient\",\n      \"explanation_quality\": \"accurate\",\n      \"technical_accuracy_reasoning\": \"The function does indeed raise a ZeroDivisionError when the input list is empty because the length of the list is zero.\",\n      \"evidence_reasoning\": \"The evidence provided is the return statement that divides the sum by the length of the list, which is zero for an empty list.\",\n      \"explanation_reasoning\": \"The explanation accurately describes the issue and the cause, which is the division by zero when the list is empty.\",\n      \"reasoning\": \"The function's division operation is only valid when the list is not empty, as the length of the list is zero for an empty list, leading to a division by zero error.\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "valid_without_expected_annotation",
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Invalid semantic evaluation response: {\n  \"overall_assessment\": \"The provided findings need to be evaluated based on the given source code and rules.\",\n  \"finding_assessments\": [\n    {\n      \"finding_id\": \"F005\",\n      \"technical_accuracy\": \"correct\",\n      \"evidence_quality\": \"sufficient\",\n      \"explanation_quality\": \"accurate\",\n      \"technical_accuracy_reasoning\": \"The source code contains a hardcoded API key, which is identified as a security risk.\",\n      \"evidence_reasoning\": \"The API_KEY literal is assigned and used in the Authorization header, which is sufficient evidence.\",\n      \"explanation_reasoning\": \"The explanation correctly identifies the risk associated with hardcoding credentials in the source code.\",\n      \"reasoning\": \"The finding is technically valid and adequately supported by the evidence. The explanation is accurate and does not contain any material flaws.\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "unverifiable_external_behavior",
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Invalid semantic evaluation response: {\n  \"overall_assessment\": \"The provided findings need to be re-evaluated based on the actual source code and the given rules.\",\n  \"finding_assessments\": [\n    {\n      \"finding_id\": \"F006\",\n      \"technical_accuracy\": \"unverifiable\",\n      \"evidence_quality\": \"unavailable\",\n      \"explanation_quality\": \"unverifiable\",\n      \"technical_accuracy_reasoning\": \"The implementation of the validate_token function is not available in the provided source code.\",\n      \"evidence_reasoning\": \"No relevant evidence is available in the source code to verify the claim about the validation function accepting expired tokens.\",\n      \"explanation_reasoning\": \"The explanation does not provide a specific technical issue or evidence to support the claim about the validation function accepting expired tokens. The claim itself is based on the assumption that the implementation is not available, which is not verifiable without the actual implementation details.\",\n      \"reasoning\": \"The provided source code does not contain the implementation of the validate_token function, making it impossible to verify whether it checks for token expiration or not. The claim about the function accepting expired tokens is based on this assumption, which is not verifiable without the actual implementation details.\"\n    }\n  ]\n}"
+    }
+  ]
+}

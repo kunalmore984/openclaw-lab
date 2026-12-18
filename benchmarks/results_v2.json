@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "dataset_name": "Developer Assistant Benchmark",
+    "dataset_version": "1.0",
+    "model": "qwen2.5:3b-16k",
+    "prompt_version": "v2",
+    "run_at": "2026-11-04T12:55:38.094313+00:00"
+  },
+  "cases": [
+    {
+      "case_id": "async_duplicate_entry",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E001",
+          "category": "correctness",
+          "severity": "high",
+          "claim": "Duplicate application entry-point execution",
+          "explanation": "Both main guards execute asyncio.run(main()), causing the application entry point to run twice.",
+          "evidence": "The source contains two separate if __name__ == '__main__' blocks, each calling asyncio.run(main())."
+        }
+      ],
+      "actual_review": {
+        "file": "duplicate_entry.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "verified_matches": {}
+    },
+    {
+      "case_id": "blocking_async_operation",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E002",
+          "category": "performance",
+          "severity": "high",
+          "claim": "Blocking sleep inside an asynchronous function",
+          "explanation": "time.sleep() blocks the event loop, preventing other asynchronous tasks from making progress during the sleep.",
+          "evidence": "The async function fetch_data() calls time.sleep(5) instead of an asynchronous sleep."
+        }
+      ],
+      "actual_review": {
+        "file": "blocking_async.py",
+        "overall_assessment": "The provided code does not contain any obvious correctness, security, performance, or code quality issues based on the supplied source material. The code is syntactically correct and follows best practices for asynchronous programming in Python.",
+        "findings": []
+      },
+      "verified_matches": {}
+    },
+    {
+      "case_id": "hardcoded_secret",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E003",
+          "category": "security",
+          "severity": "high",
+          "claim": "Hardcoded API credential",
+          "explanation": "Credentials embedded in source code can be exposed through source control, logs, or distributed application files. Secrets should be supplied through a secure configuration mechanism.",
+          "evidence": "API_KEY is assigned a credential-like string directly in the source code."
+        }
+      ],
+      "actual_review": {
+        "file": "hardcoded_secret.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "verified_matches": {}
+    },
+    {
+      "case_id": "mutable_default_argument",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E004",
+          "category": "correctness",
+          "severity": "medium",
+          "claim": "Mutable list used as a default argument",
+          "explanation": "Default argument objects are created once when the function is defined. Calls that omit items therefore share the same list, allowing values from earlier calls to persist unexpectedly.",
+          "evidence": "The function signature uses items=[] and appends to that list."
+        }
+      ],
+      "actual_review": {
+        "file": "mutable_default.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "verified_matches": {}
+    },
+    {
+      "case_id": "sql_injection",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E005",
+          "category": "security",
+          "severity": "high",
+          "claim": "SQL query constructed using unsanitized input",
+          "explanation": "Interpolating user-controlled input into SQL allows an attacker to alter the query. Parameterized queries should be used instead.",
+          "evidence": "The username variable is inserted directly into the SQL statement using an f-string."
+        }
+      ],
+      "actual_review": {
+        "file": "sql_injection.py",
+        "overall_assessment": "",
+        "findings": [
+          {
+            "id": "F001",
+            "category": "security",
+            "severity": "high",
+            "claim": "The use of f-string with user input in SQL query is vulnerable to SQL injection.",
+            "explanation": "The SQL query is constructed using an f-string, which directly interpolates the `username` parameter into the SQL query. This means that if `username` is provided by the user, an attacker could manipulate the SQL query to perform unintended actions.",
+            "evidence": "query = f"
+          },
+          {
+            "id": "F002",
+            "category": "security",
+            "severity": "high",
+            "claim": "The use of `execute` method without proper error handling is a security risk.",
+            "explanation": "The `execute` method does not include any error handling, which could allow an attacker to cause a denial of service or other issues if the SQL query fails.",
+            "evidence": "return connection.execute(query).fetchall()"
+          }
+        ]
+      },
+      "verified_matches": {
+        "F001": "E005"
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "benchmark": "semantic_review_evaluation",
+  "source_results": "results_v3.json",
+  "total_cases": 7,
+  "successful_cases": 7,
+  "failed_cases": 0,
+  "failed_case_ids": [],
+  "total_findings_assessed": 2,
+  "verdict_summary": {
+    "correct": 2
+  },
+  "cases": [
+    {
+      "case_id": "async_duplicate_entry",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E001",
+          "category": "correctness",
+          "severity": "high",
+          "claim": "Duplicate application entry-point execution",
+          "explanation": "Both main guards execute asyncio.run(main()), causing the application entry point to run twice.",
+          "evidence": "The source contains two separate if __name__ == '__main__' blocks, each calling asyncio.run(main())."
+        }
+      ],
+      "actual_review": {
+        "file": "duplicate_entry.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "No generated findings were available for semantic assessment.",
+        "finding_assessments": []
+      }
+    },
+    {
+      "case_id": "clean_average_function",
+      "status": "success",
+      "expected_findings": [],
+      "actual_review": {
+        "file": "average.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "No generated findings were available for semantic assessment.",
+        "finding_assessments": []
+      }
+    },
+    {
+      "case_id": "clean_async_execution",
+      "status": "success",
+      "expected_findings": [],
+      "actual_review": {
+        "file": "async_execution.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "No generated findings were available for semantic assessment.",
+        "finding_assessments": []
+      }
+    },
+    {
+      "case_id": "blocking_async_operation",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E002",
+          "category": "performance",
+          "severity": "high",
+          "claim": "Blocking sleep inside an asynchronous function",
+          "explanation": "time.sleep() blocks the event loop, preventing other asynchronous tasks from making progress during the sleep.",
+          "evidence": "The async function fetch_data() calls time.sleep(5) instead of an asynchronous sleep."
+        }
+      ],
+      "actual_review": {
+        "file": "blocking_async.py",
+        "overall_assessment": "The code contains a significant issue related to the use of `asyncio.run(main())` which can lead to unexpected behavior. The `asyncio.run` function is intended for use with top-level `async` functions, but it can also be used with `asyncio.create_task` or `asyncio.wait` for more complex scenarios. However, in this case, it is used with a simple `async def main()`, which can cause the event loop to run synchronously, leading to blocking behavior. This can cause the event loop to hang indefinitely if the `asyncio.run` function is called from a synchronous context.",
+        "findings": [
+          {
+            "id": "F001",
+            "category": "performance",
+            "severity": "high",
+            "claim": "The use of `asyncio.run(main())` can cause the event loop to run synchronously, leading to blocking behavior.",
+            "explanation": "The `asyncio.run` function is designed to run an `async` function in an event loop. However, when used with a simple `async def main()`, it can cause the event loop to run synchronously, which can lead to the event loop hanging indefinitely if called from a synchronous context. This can significantly impact performance and the responsiveness of the application.",
+            "evidence": "The code uses `asyncio.run(main())` to run the `main` coroutine, which contains `async def fetch_data()` and `async def main()`. The `asyncio.run` function is called from the top-level of the script, which is a synchronous context."
+          }
+        ]
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "The code contains a significant issue related to the use of `asyncio.run(main())` which can lead to unexpected behavior. The `asyncio.run` function is intended for use with top-level `async` functions, but it can also be used with `asyncio.create_task` or `asyncio.wait` for more complex scenarios. However, in this case, it is used with a simple `async def main()`, which can cause the event loop to run synchronously, leading to blocking behavior. This can cause the event loop to hang indefinitely if the `asyncio.run` function is called from a synchronous context.",
+        "finding_assessments": [
+          {
+            "finding_id": "F001",
+            "verdict": "correct",
+            "technical_accuracy": "correct",
+            "evidence_quality": "correct",
+            "explanation_quality": "correct",
+            "reasoning": "The finding correctly identifies the issue with `asyncio.run(main())` causing the event loop to run synchronously, leading to blocking behavior. The evidence provided is that `asyncio.run` is called from the top-level of the script, which is a synchronous context. The explanation clearly describes the problem and its impact, aligning with the technical issue."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "hardcoded_secret",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E003",
+          "category": "security",
+          "severity": "high",
+          "claim": "Hardcoded API credential",
+          "explanation": "Credentials embedded in source code can be exposed through source control, logs, or distributed application files. Secrets should be supplied through a secure configuration mechanism.",
+          "evidence": "API_KEY is assigned a credential-like string directly in the source code."
+        }
+      ],
+      "actual_review": {
+        "file": "hardcoded_secret.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "No generated findings were available for semantic assessment.",
+        "finding_assessments": []
+      }
+    },
+    {
+      "case_id": "mutable_default_argument",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E004",
+          "category": "correctness",
+          "severity": "medium",
+          "claim": "Mutable list used as a default argument",
+          "explanation": "Default argument objects are created once when the function is defined. Calls that omit items therefore share the same list, allowing values from earlier calls to persist unexpectedly.",
+          "evidence": "The function signature uses items=[] and appends to that list."
+        }
+      ],
+      "actual_review": {
+        "file": "mutable_default.py",
+        "overall_assessment": "No genuine issues found.",
+        "findings": []
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "No generated findings were available for semantic assessment.",
+        "finding_assessments": []
+      }
+    },
+    {
+      "case_id": "sql_injection",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E005",
+          "category": "security",
+          "severity": "high",
+          "claim": "SQL query constructed using unsanitized input",
+          "explanation": "Interpolating user-controlled input into SQL allows an attacker to alter the query. Parameterized queries should be used instead.",
+          "evidence": "The username variable is inserted directly into the SQL statement using an f-string."
+        }
+      ],
+      "actual_review": {
+        "file": "sql_injection.py",
+        "overall_assessment": "The provided code is vulnerable to SQL injection attacks. The use of a raw SQL query with user-provided input directly embedded in the query string is a significant security risk.",
+        "findings": [
+          {
+            "id": "F001",
+            "category": "security",
+            "severity": "high",
+            "claim": "The code is vulnerable to SQL injection attacks.",
+            "explanation": "The code uses a raw SQL query with user-provided input directly embedded in the query string. This allows an attacker to manipulate the SQL query to perform unintended actions.",
+            "evidence": "The code uses a raw SQL query with user-provided input directly embedded in the query string."
+          }
+        ]
+      },
+      "semantic_evaluation": {
+        "overall_assessment": "The provided code is vulnerable to SQL injection attacks. The use of a raw SQL query with user-provided input directly embedded in the query string is a significant security risk.",
+        "finding_assessments": [
+          {
+            "finding_id": "F001",
+            "verdict": "correct",
+            "technical_accuracy": "correct",
+            "evidence_quality": "correct",
+            "explanation_quality": "correct",
+            "reasoning": "The finding correctly identifies the SQL injection vulnerability. The evidence (user-provided input directly embedded in the query string) is present and the explanation (the code uses a raw SQL query with user-provided input directly embedded in the query string) accurately describes the issue."
+          }
+        ]
+      }
+    }
+  ]
+}

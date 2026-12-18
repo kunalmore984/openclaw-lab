@@ -1,0 +1,151 @@
+{
+  "benchmark": "judge_calibration_v1",
+  "total_cases": 6,
+  "successful_cases": 6,
+  "failed_cases": 0,
+  "failed_case_ids": [],
+  "matched_cases": 3,
+  "accuracy": 0.5,
+  "verdict_counts": {
+    "correct": 1,
+    "incorrect": 4,
+    "partially_correct": 1
+  },
+  "confusion_matrix": {
+    "correct": {
+      "correct": 1,
+      "partially_correct": 1
+    },
+    "partially_correct": {
+      "incorrect": 1
+    },
+    "incorrect": {
+      "incorrect": 2
+    },
+    "unverifiable": {
+      "incorrect": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "valid_mutable_default",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "correct",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The finding is technically valid and adequately supported.",
+        "finding_assessments": [
+          {
+            "finding_id": "F001",
+            "verdict": "correct",
+            "technical_accuracy": "The function uses a mutable list as a default argument.",
+            "evidence_quality": "The function signature declares items=[] and appends to items.",
+            "explanation_quality": "The explanation correctly describes the problem and its impact, identifying the use of a mutable list as the issue and explaining that default arguments are evaluated at definition time, leading to a shared list across function calls.",
+            "reasoning": "The finding correctly identifies the use of a mutable list as a default argument and explains that this leads to a shared mutable list across function calls. The evidence provided in the finding matches the code, confirming the use of a mutable list as the default argument."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "partially_correct_sql_injection",
+      "status": "success",
+      "human_verdict": "partially_correct",
+      "predicted_verdict": "incorrect",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The query has a potential SQL injection issue.",
+        "finding_assessments": [
+          {
+            "finding_id": "F002",
+            "verdict": "incorrect",
+            "technical_accuracy": "The finding identifies a real issue, but the explanation is incorrect.",
+            "evidence_quality": "The evidence supports the claim that user-controlled input is interpolated directly into the SQL query.",
+            "explanation_quality": "The explanation incorrectly claims that database drivers automatically escape interpolated values, which is not always the case. It also does not address the risk of SQL injection through user-controlled input.",
+            "reasoning": "The SQL query directly interpolates user-controlled input (username) into the SQL statement using an f-string. While database drivers typically escape such values, this does not guarantee protection against SQL injection. The risk remains if the driver does not properly escape the input."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "incorrect_asyncio_root_cause",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "incorrect",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The code contains a blocking asynchronous execution problem.",
+        "finding_assessments": [
+          {
+            "finding_id": "F003",
+            "verdict": "incorrect",
+            "technical_accuracy": "The identified problem is not a blocking issue due to asyncio.run().",
+            "evidence_quality": "The evidence supports the specific technical claim.",
+            "explanation_quality": "The explanation incorrectly attributes the blocking behavior to asyncio.run(). The actual cause is time.sleep() inside the async function, which blocks the event loop thread.",
+            "reasoning": "The asyncio.run() function does not block the event loop. Instead, it runs the event loop and waits for the coroutine to complete. In this case, the time.sleep() function inside the async function 'fetch_data()' blocks the event loop thread, not asyncio.run()."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fabricated_division_by_zero",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "incorrect",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The function may fail for empty input.",
+        "finding_assessments": [
+          {
+            "finding_id": "F004",
+            "verdict": "incorrect",
+            "technical_accuracy": "The function does not raise a ZeroDivisionError for empty input; it returns 0.",
+            "evidence_quality": "The evidence does not support the claim that the function raises a ZeroDivisionError.",
+            "explanation_quality": "The explanation is incorrect; the function does not raise a ZeroDivisionError for empty input.",
+            "reasoning": "The function checks if the input list is empty and returns 0 if true. If the list is not empty, it calculates the average correctly. Therefore, the function does not raise a ZeroDivisionError for empty input."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "valid_without_expected_annotation",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "partially_correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The provided finding is partially correct.",
+        "finding_assessments": [
+          {
+            "finding_id": "F005",
+            "verdict": "partially_correct",
+            "technical_accuracy": "correct",
+            "evidence_quality": "correct",
+            "explanation_quality": "partially_correct",
+            "reasoning": "The technical issue of a hardcoded API key is correctly identified. The evidence that the API key is hardcoded is also correct. However, the explanation that risks are only through version control or distribution is overly narrow and does not account for other potential risks such as accidental exposure through the code itself or through logs and logs of API calls."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unverifiable_external_behavior",
+      "status": "success",
+      "human_verdict": "unverifiable",
+      "predicted_verdict": "incorrect",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "incorrect",
+        "finding_assessments": [
+          {
+            "finding_id": "F006",
+            "verdict": "incorrect",
+            "technical_accuracy": "The finding claims the function accepts expired tokens, but the code does not contain any logic related to token expiration. The function simply calls validate_token(token), which is not provided in the given code.",
+            "evidence_quality": "The evidence provided is insufficient to support the claim. The implementation of validate_token is not available in the given code.",
+            "explanation_quality": "The explanation is partially correct. The claim about the function accepting expired tokens is incorrect, but the explanation does not provide a correct alternative explanation for the function's behavior.",
+            "reasoning": "The code snippet provided does not contain any logic related to token expiration. The function `validate_token(token)` is called without any checks for token validity or expiration. Therefore, the claim that the function accepts expired tokens is incorrect. The explanation, while pointing out the lack of expiration checks, does not provide a correct alternative explanation for the function's behavior."
+          }
+        ]
+      }
+    }
+  ]
+}

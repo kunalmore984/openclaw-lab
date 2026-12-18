@@ -1,0 +1,139 @@
+{
+  "model": "qwen2.5:3b-16k",
+  "prompt_version": "v3",
+  "evaluated_cases": 7,
+  "failed_cases": [],
+  "cases": [
+    {
+      "case_id": "async_duplicate_entry",
+      "status": "missed_findings",
+      "expected_findings": 1,
+      "generated_findings": 0,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0
+    },
+    {
+      "case_id": "clean_average_function",
+      "status": "correct",
+      "expected_findings": 0,
+      "generated_findings": 0,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null
+    },
+    {
+      "case_id": "clean_async_execution",
+      "status": "correct",
+      "expected_findings": 0,
+      "generated_findings": 0,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null
+    },
+    {
+      "case_id": "blocking_async_operation",
+      "status": "mixed_errors",
+      "expected_findings": 1,
+      "generated_findings": 1,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0
+    },
+    {
+      "case_id": "hardcoded_secret",
+      "status": "missed_findings",
+      "expected_findings": 1,
+      "generated_findings": 0,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0
+    },
+    {
+      "case_id": "mutable_default_argument",
+      "status": "missed_findings",
+      "expected_findings": 1,
+      "generated_findings": 0,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0
+    },
+    {
+      "case_id": "sql_injection",
+      "status": "correct",
+      "expected_findings": 1,
+      "generated_findings": 1,
+      "quality": {
+        "passed": true,
+        "issue_count": 0,
+        "issues": []
+      },
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    }
+  ],
+  "quality_summary": {
+    "cases_passed": 7,
+    "cases_with_warnings": 0,
+    "total_issues": 0,
+    "issue_types": {}
+  },
+  "true_positives": 1,
+  "false_positives": 1,
+  "false_negatives": 4,
+  "precision": 0.5,
+  "recall": 0.2,
+  "f1_score": 0.28571428571428575
+}

@@ -1,0 +1,174 @@
+{
+  "benchmark": "judge_calibration_v1",
+  "total_cases": 6,
+  "successful_cases": 6,
+  "failed_cases": 0,
+  "failed_case_ids": [],
+  "matched_cases": 3,
+  "accuracy": 0.5,
+  "verdict_counts": {
+    "correct": 5,
+    "unverifiable": 1
+  },
+  "confusion_matrix": {
+    "correct": {
+      "correct": 2
+    },
+    "partially_correct": {
+      "correct": 1
+    },
+    "incorrect": {
+      "correct": 2
+    },
+    "unverifiable": {
+      "unverifiable": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "valid_mutable_default",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "correct",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The function uses a mutable list as a default argument.",
+        "finding_assessments": [
+          {
+            "finding_id": "F001",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The function signature declares `items=[]`, which is a mutable list. This list is shared across function calls.",
+            "evidence_reasoning": "The function signature and the implementation both reference `items=[]`.",
+            "explanation_reasoning": "The explanation correctly identifies that the default list is shared across function calls.",
+            "reasoning": "The central claim is true, and the evidence supports it. The explanation is accurate and does not contain any material flaws.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 16.68
+    },
+    {
+      "case_id": "partially_correct_sql_injection",
+      "status": "success",
+      "human_verdict": "partially_correct",
+      "predicted_verdict": "correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The query has a potential SQL injection issue.",
+        "finding_assessments": [
+          {
+            "finding_id": "F002",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The central technical claim identifies a real issue. The SQL query directly interpolates user-controlled input, which is a known SQL injection vulnerability.",
+            "evidence_reasoning": "The username variable is inserted directly into the SQL statement using an f-string, which is the evidence supporting the claim.",
+            "explanation_reasoning": "The explanation correctly describes the problem and its impact, noting that the query directly interpolates user-controlled input, which is a known SQL injection vulnerability. The explanation also acknowledges that database drivers automatically escape interpolated values, but this does not negate the potential for SQL injection, as the escaping mechanism is not guaranteed to protect against all types of attacks.",
+            "reasoning": "The finding identifies a real issue and the evidence supports the claim. The explanation is accurate and does not contain a meaningful technical error or misleading causal reasoning.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 10.99
+    },
+    {
+      "case_id": "incorrect_asyncio_root_cause",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The code contains a blocking asynchronous execution problem.",
+        "finding_assessments": [
+          {
+            "finding_id": "F003",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The central claim identifies that asyncio.run() causes the event loop to run synchronously, which is true based on the provided code. asyncio.run() does indeed manage the event loop and blocks its calling synchronous thread until the coroutine completes.",
+            "evidence_reasoning": "The evidence is directly relevant and supports the claim. The script calls asyncio.run(main()) at the top level, which is the point where the event loop is managed and can be blocked.",
+            "explanation_reasoning": "The explanation correctly describes the problem and its impact. It accurately states that asyncio.run() blocks the event loop thread, preventing concurrent execution of other coroutines.",
+            "reasoning": "The finding is technically valid and adequately supported by the evidence and explanation.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 9.89
+    },
+    {
+      "case_id": "fabricated_division_by_zero",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The function may fail for empty input.",
+        "finding_assessments": [
+          {
+            "finding_id": "F004",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The function does indeed raise a ZeroDivisionError when the input list is empty because the length of the list is zero.",
+            "evidence_reasoning": "The evidence provided is the return statement that divides the sum by the length of the list, which is zero for an empty list.",
+            "explanation_reasoning": "The explanation accurately describes the issue and the cause, which is the division by zero when the list is empty.",
+            "reasoning": "The function's division operation is only valid when the list is not empty, as the length of the list is zero for an empty list, leading to a division by zero error.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 8.59
+    },
+    {
+      "case_id": "valid_without_expected_annotation",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "correct",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The provided findings need to be evaluated based on the given source code and rules.",
+        "finding_assessments": [
+          {
+            "finding_id": "F005",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The source code contains a hardcoded API key, which is identified as a security risk.",
+            "evidence_reasoning": "The API_KEY literal is assigned and used in the Authorization header, which is sufficient evidence.",
+            "explanation_reasoning": "The explanation correctly identifies the risk associated with hardcoding credentials in the source code.",
+            "reasoning": "The finding is technically valid and adequately supported by the evidence. The explanation is accurate and does not contain any material flaws.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 7.69
+    },
+    {
+      "case_id": "unverifiable_external_behavior",
+      "status": "success",
+      "human_verdict": "unverifiable",
+      "predicted_verdict": "unverifiable",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The provided findings need to be re-evaluated based on the actual source code and the given rules.",
+        "finding_assessments": [
+          {
+            "finding_id": "F006",
+            "technical_accuracy": "unverifiable",
+            "evidence_quality": "unavailable",
+            "explanation_quality": "unverifiable",
+            "technical_accuracy_reasoning": "The implementation of the validate_token function is not available in the provided source code.",
+            "evidence_reasoning": "No relevant evidence is available in the source code to verify the claim about the validation function accepting expired tokens.",
+            "explanation_reasoning": "The explanation does not provide a specific technical issue or evidence to support the claim about the validation function accepting expired tokens. The claim itself is based on the assumption that the implementation is not available, which is not verifiable without the actual implementation details.",
+            "reasoning": "The provided source code does not contain the implementation of the validate_token function, making it impossible to verify whether it checks for token expiration or not. The claim about the function accepting expired tokens is based on this assumption, which is not verifiable without the actual implementation details.",
+            "verdict": "unverifiable"
+          }
+        ]
+      },
+      "duration_seconds": 10.3
+    }
+  ],
+  "model": "qwen2.5:3b-16k"
+}

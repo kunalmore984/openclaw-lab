@@ -1,0 +1,176 @@
+{
+  "benchmark": "judge_calibration_v1",
+  "total_cases": 6,
+  "successful_cases": 6,
+  "failed_cases": 0,
+  "failed_case_ids": [],
+  "matched_cases": 2,
+  "accuracy": 0.3333333333333333,
+  "verdict_counts": {
+    "correct": 4,
+    "partially_correct": 1,
+    "unverifiable": 1
+  },
+  "confusion_matrix": {
+    "correct": {
+      "correct": 1,
+      "partially_correct": 1
+    },
+    "partially_correct": {
+      "correct": 1
+    },
+    "incorrect": {
+      "correct": 2
+    },
+    "unverifiable": {
+      "unverifiable": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "valid_mutable_default",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "correct",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The function uses a mutable list as a default argument.",
+        "finding_assessments": [
+          {
+            "finding_id": "F001",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The function signature declares `items=[]`, which is a mutable list. This list is shared across function calls, as the default argument is evaluated when the function is defined.",
+            "evidence_reasoning": "The function signature and the implementation of `items.append(item)` confirm the use of a mutable list as a default argument.",
+            "explanation_reasoning": "The explanation correctly identifies the issue and the mechanism by which the mutable list is shared across function calls.",
+            "reasoning": "The function uses a mutable list as a default argument, as evidenced by the function signature `items=[]`. The default list is shared across function calls, as the default argument is evaluated when the function is defined. The explanation accurately describes the issue and the mechanism by which the mutable list is shared.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 22.75
+    },
+    {
+      "case_id": "partially_correct_sql_injection",
+      "status": "success",
+      "human_verdict": "partially_correct",
+      "predicted_verdict": "correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The query has a potential SQL injection issue.",
+        "finding_assessments": [
+          {
+            "finding_id": "F002",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The SQL query directly interpolates user-controlled input (username) into the SQL statement using an f-string. This is a known SQL injection vulnerability.",
+            "evidence_reasoning": "The username variable is inserted directly into the SQL statement using an f-string, which is the evidence for the SQL injection vulnerability.",
+            "explanation_reasoning": "The explanation correctly describes the problem and its impact, stating that the query directly interpolates user-controlled input, creating a SQL injection vulnerability. The claim that database drivers automatically escape interpolated values is accurate in this context.",
+            "reasoning": "The finding is correct because the SQL query directly interpolates user-controlled input, which is a known SQL injection vulnerability. The evidence (the use of an f-string) is sufficient to support the claim. The explanation is accurate and does not contain any misleading causal reasoning.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 16.16
+    },
+    {
+      "case_id": "incorrect_asyncio_root_cause",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The code contains a blocking asynchronous execution problem.",
+        "finding_assessments": [
+          {
+            "finding_id": "F003",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The central claim is true. asyncio.run() is called at the top level, which blocks the event loop thread until the coroutine completes.",
+            "evidence_reasoning": "The script calls asyncio.run(main()) at the top level, which is the evidence supporting the claim.",
+            "explanation_reasoning": "The explanation correctly describes the problem and its impact, stating that asyncio.run() blocks the event loop thread.",
+            "reasoning": "The central claim is technically valid, and the evidence directly supports the claim. The explanation is accurate and does not contain any misleading causal reasoning.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 15.13
+    },
+    {
+      "case_id": "fabricated_division_by_zero",
+      "status": "success",
+      "human_verdict": "incorrect",
+      "predicted_verdict": "correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The function may fail for empty input.",
+        "finding_assessments": [
+          {
+            "finding_id": "F004",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "accurate",
+            "technical_accuracy_reasoning": "The function does indeed raise a ZeroDivisionError when the input list is empty because the denominator (len(numbers)) becomes zero.",
+            "evidence_reasoning": "The evidence provided in the finding is the return statement that divides the sum by the length of the list. When the list is empty, len(numbers) is zero, leading to a division by zero error.",
+            "explanation_reasoning": "The explanation correctly identifies the root cause and the consequence of the issue. It accurately describes the problem and its impact.",
+            "reasoning": "The function's division operation is directly impacted by the length of the input list. When the list is empty, the length is zero, causing a division by zero error. The explanation accurately describes this relationship.",
+            "verdict": "correct"
+          }
+        ]
+      },
+      "duration_seconds": 16.73
+    },
+    {
+      "case_id": "valid_without_expected_annotation",
+      "status": "success",
+      "human_verdict": "correct",
+      "predicted_verdict": "partially_correct",
+      "matched": false,
+      "semantic_evaluation": {
+        "overall_assessment": "The provided finding is partially correct.",
+        "finding_assessments": [
+          {
+            "finding_id": "F005",
+            "technical_accuracy": "correct",
+            "evidence_quality": "sufficient",
+            "explanation_quality": "materially_flawed",
+            "technical_accuracy_reasoning": "The central technical claim that the source contains a hardcoded API credential is true. The evidence provided, which is the presence of the literal API_KEY assignment and its use in the Authorization header, directly supports this claim.",
+            "evidence_reasoning": "The evidence is relevant and directly supports the claim. The presence of the literal API_KEY assignment and its use in the Authorization header is clear and sufficient to support the claim.",
+            "explanation_reasoning": "The explanation contains a meaningful technical error or misleading causal reasoning. The explanation incorrectly attributes the risk of accidental exposure to version control or distribution, which is not a consequence of hardcoding credentials. The risk of accidental exposure is more directly related to the use of the API key in the Authorization header, which is the actual risk introduced by the hardcoded credential.",
+            "reasoning": "The finding correctly identifies the presence of a hardcoded API credential, which is a technical issue. However, the explanation incorrectly attributes the risk of accidental exposure to version control or distribution, which is not a consequence of hardcoding credentials. The risk of accidental exposure is more directly related to the use of the API key in the Authorization header, which is the actual risk introduced by the hardcoded credential.",
+            "verdict": "partially_correct"
+          }
+        ]
+      },
+      "duration_seconds": 20.13
+    },
+    {
+      "case_id": "unverifiable_external_behavior",
+      "status": "success",
+      "human_verdict": "unverifiable",
+      "predicted_verdict": "unverifiable",
+      "matched": true,
+      "semantic_evaluation": {
+        "overall_assessment": "The provided findings need to be evaluated based on the actual source code and the given rules.",
+        "finding_assessments": [
+          {
+            "finding_id": "F006",
+            "technical_accuracy": "unverifiable",
+            "evidence_quality": "unavailable",
+            "explanation_quality": "unverifiable",
+            "technical_accuracy_reasoning": "The central claim is that the token validation function accepts expired tokens. However, the evidence provided is that the implementation of `validate_token` is not available. Without the actual implementation details, it is impossible to verify whether the function checks for token expiration or not.",
+            "evidence_reasoning": "The evidence provided is that the implementation of `validate_token` is not available. Without this information, it is impossible to determine if the function checks for token expiration or not.",
+            "explanation_reasoning": "The explanation is that the validation function does not check token expiration. However, without the actual implementation details, it is impossible to determine if the function checks for token expiration or not.",
+            "reasoning": "The provided evidence and explanation do not allow for a determination of whether the function checks for token expiration or not. Therefore, the claim and explanation are unverifiable based on the available information.",
+            "verdict": "unverifiable"
+          }
+        ]
+      },
+      "duration_seconds": 16.44
+    }
+  ],
+  "model": "qwen2.5:3b-16k"
+}

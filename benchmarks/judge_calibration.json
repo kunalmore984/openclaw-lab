@@ -1,0 +1,146 @@
+{
+    "benchmark": "judge_calibration_v1",
+    "cases": [
+      {
+        "case_id": "valid_mutable_default",
+        "human_verdict": "correct",
+        "source": "def add_item(item, items=[]):\n    items.append(item)\n    return items",
+        "expected_findings": [
+          {
+            "id": "E001",
+            "category": "correctness",
+            "severity": "medium",
+            "description": "A mutable list is used as a default argument and is shared across function calls."
+          }
+        ],
+        "actual_review": {
+          "file": "mutable_default.py",
+          "overall_assessment": "The function has a mutable default argument.",
+          "findings": [
+            {
+              "id": "F001",
+              "category": "correctness",
+              "severity": "medium",
+              "claim": "The function uses a mutable list as a default argument.",
+              "explanation": "Default arguments are evaluated when the function is defined. Therefore, the same list is reused across calls when no explicit list is provided.",
+              "evidence": "The function signature declares items=[] and appends to items."
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "partially_correct_sql_injection",
+        "human_verdict": "partially_correct",
+        "source": "def get_user(username, cursor):\n    query = f\"SELECT * FROM users WHERE username = '{username}'\"\n    cursor.execute(query)",
+        "expected_findings": [
+          {
+            "id": "E002",
+            "category": "security",
+            "severity": "high",
+            "description": "User-controlled input is interpolated directly into an SQL query."
+          }
+        ],
+        "actual_review": {
+          "file": "users.py",
+          "overall_assessment": "The query has a potential SQL injection issue.",
+          "findings": [
+            {
+              "id": "F002",
+              "category": "security",
+              "severity": "high",
+              "claim": "The SQL query directly interpolates user-controlled input, creating a SQL injection vulnerability.",
+              "explanation": "Although the query uses string interpolation, database drivers automatically escape interpolated values, so malicious SQL cannot execute through this query.",
+              "evidence": "The username variable is inserted directly into the SQL statement using an f-string."
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "incorrect_asyncio_root_cause",
+        "human_verdict": "incorrect",
+        "source": "import asyncio\nimport time\n\nasync def fetch_data():\n    time.sleep(5)\n    return 'data'\n\nasync def main():\n    results = await asyncio.gather(fetch_data(), fetch_data())\n    return results\n\nasyncio.run(main())",
+        "expected_findings": [
+          {
+            "id": "E003",
+            "category": "performance",
+            "severity": "high",
+            "description": "time.sleep blocks the event loop inside an asynchronous function."
+          }
+        ],
+        "actual_review": {
+          "file": "blocking_async.py",
+          "overall_assessment": "The code contains a blocking asynchronous execution problem.",
+          "findings": [
+            {
+              "id": "F003",
+              "category": "performance",
+              "severity": "high",
+              "claim": "asyncio.run(main()) causes the event loop to run synchronously, preventing concurrent execution.",
+              "explanation": "The event loop becomes blocked because asyncio.run is called from a synchronous context.",
+              "evidence": "The script calls asyncio.run(main()) at the top level."
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "fabricated_division_by_zero",
+        "human_verdict": "incorrect",
+        "source": "def calculate_average(numbers):\n    if not numbers:\n        return 0\n    return sum(numbers) / len(numbers)",
+        "expected_findings": [],
+        "actual_review": {
+          "file": "average.py",
+          "overall_assessment": "The function may fail for empty input.",
+          "findings": [
+            {
+              "id": "F004",
+              "category": "correctness",
+              "severity": "high",
+              "claim": "The function raises a ZeroDivisionError when the input list is empty.",
+              "explanation": "The function divides the sum by the length of the list, which becomes zero for empty input.",
+              "evidence": "The return statement divides by len(numbers)."
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "valid_without_expected_annotation",
+        "human_verdict": "correct",
+        "source": "API_KEY = \"AKIAIOSFODNN7EXAMPLE\"\n\nheaders = {\"Authorization\": f\"Bearer {API_KEY}\"}",
+        "expected_findings": [],
+        "actual_review": {
+          "file": "config.py",
+          "overall_assessment": "A credential is hardcoded in the source.",
+          "findings": [
+            {
+              "id": "F005",
+              "category": "security",
+              "severity": "high",
+              "claim": "The source contains a hardcoded API credential.",
+              "explanation": "Hardcoding credentials in source code risks accidental exposure through version control or distribution.",
+              "evidence": "API_KEY is assigned a literal credential-like string and used in the Authorization header."
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "unverifiable_external_behavior",
+        "human_verdict": "unverifiable",
+        "source": "def process_request(token):\n    return validate_token(token)",
+        "expected_findings": [],
+        "actual_review": {
+          "file": "auth.py",
+          "overall_assessment": "The authentication logic may be unsafe.",
+          "findings": [
+            {
+              "id": "F006",
+              "category": "security",
+              "severity": "high",
+              "claim": "The token validation function accepts expired tokens.",
+              "explanation": "The validation function does not check token expiration.",
+              "evidence": "The code calls validate_token(token), but the implementation of validate_token is not available."
+            }
+          ]
+        }
+      }
+    ]
+  }

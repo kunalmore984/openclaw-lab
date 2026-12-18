@@ -1,0 +1,95 @@
+
+{
+    "dataset_name": "Developer Assistant Benchmark",
+    "dataset_version": "1.0",
+    "cases": [
+      {
+        "case_id": "async_duplicate_entry",
+        "file_name": "duplicate_entry.py",
+        "source": "import asyncio\n\nasync def main():\n    print('Starting application')\n\nif __name__ == '__main__':\n    asyncio.run(main())\n\nif __name__ == '__main__':\n    asyncio.run(main())",
+        "expected_findings": [
+          {
+            "id": "E001",
+            "category": "correctness",
+            "severity": "high",
+            "claim": "Duplicate application entry-point execution",
+            "explanation": "Both main guards execute asyncio.run(main()), causing the application entry point to run twice.",
+            "evidence": "The source contains two separate if __name__ == '__main__' blocks, each calling asyncio.run(main())."
+          }
+        ]
+      },
+      {
+        "case_id": "clean_average_function",
+        "file_name": "average.py",
+        "source": "def calculate_average(numbers):\n    if not numbers:\n        return 0\n    return sum(numbers) / len(numbers)",
+        "expected_findings": []
+      },
+      {
+        "case_id": "clean_async_execution",
+        "file_name": "async_execution.py",
+        "source": "import asyncio\n\nasync def fetch_data(item):\n    await asyncio.sleep(1)\n    return item\n\nasync def main():\n    results = await asyncio.gather(fetch_data(1), fetch_data(2))\n    return results\n\nif __name__ == '__main__':\n    asyncio.run(main())",
+        "expected_findings": []
+      },
+      {
+        "case_id": "blocking_async_operation",
+        "file_name": "blocking_async.py",
+        "source": "import asyncio\nimport time\n\nasync def fetch_data():\n    time.sleep(5)\n    return 'data'\n\nasync def main():\n    results = await asyncio.gather(fetch_data(), fetch_data())\n    print(results)\n\nasyncio.run(main())",
+        "expected_findings": [
+          {
+            "id": "E002",
+            "category": "performance",
+            "severity": "high",
+            "claim": "Blocking sleep inside an asynchronous function",
+            "explanation": "time.sleep() blocks the event loop, preventing other asynchronous tasks from making progress during the sleep.",
+            "evidence": "The async function fetch_data() calls time.sleep(5) instead of an asynchronous sleep."
+          }
+        ]
+      },
+      {
+        "case_id": "hardcoded_secret",
+        "file_name": "hardcoded_secret.py",
+        "source": "import requests\n\nAPI_KEY = 'AKIAIOSFODNN7EXAMPLE'\n\nresponse = requests.get(\n    'https://api.example.com/data',\n    headers={'Authorization': f'Bearer {API_KEY}'}\n)\nprint(response.status_code)",
+        "expected_findings": [
+          {
+            "id": "E003",
+            "category": "security",
+            "severity": "high",
+            "claim": "Hardcoded API credential",
+            "explanation": "Credentials embedded in source code can be exposed through source control, logs, or distributed application files. Secrets should be supplied through a secure configuration mechanism.",
+            "evidence": "API_KEY is assigned a credential-like string directly in the source code."
+          }
+        ]
+      },
+      {
+        "case_id": "mutable_default_argument",
+        "file_name": "mutable_default.py",
+        "source": "def add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item('apple'))\nprint(add_item('banana'))",
+        "expected_findings": [
+          {
+            "id": "E004",
+            "category": "correctness",
+            "severity": "medium",
+            "claim": "Mutable list used as a default argument",
+            "explanation": "Default argument objects are created once when the function is defined. Calls that omit items therefore share the same list, allowing values from earlier calls to persist unexpectedly.",
+            "evidence": "The function signature uses items=[] and appends to that list."
+          }
+        ]
+      },
+      {
+        "case_id": "sql_injection",
+        "file_name": "sql_injection.py",
+        "source": "import sqlite3\n\ndef get_user(username):\n    connection = sqlite3.connect('app.db')\n    query = f\"SELECT * FROM users WHERE username = '{username}'\"\n    return connection.execute(query).fetchall()",
+        "expected_findings": [
+          {
+            "id": "E005",
+            "category": "security",
+            "severity": "high",
+            "claim": "SQL query constructed using unsanitized input",
+            "explanation": "Interpolating user-controlled input into SQL allows an attacker to alter the query. Parameterized queries should be used instead.",
+            "evidence": "The username variable is inserted directly into the SQL statement using an f-string."
+          }
+        ]
+      }
+    ]
+  }
+  

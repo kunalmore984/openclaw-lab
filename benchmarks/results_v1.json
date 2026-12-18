@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "dataset_name": "Developer Assistant Benchmark",
+    "dataset_version": "1.0",
+    "model": "qwen2.5:3b-16k",
+    "prompt_version": "v1",
+    "run_at": "2026-11-04T12:20:36.998805+00:00"
+  },
+  "cases": [
+    {
+      "case_id": "async_duplicate_entry",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E001",
+          "category": "correctness",
+          "severity": "high",
+          "claim": "Duplicate application entry-point execution",
+          "explanation": "Both main guards execute asyncio.run(main()), causing the application entry point to run twice.",
+          "evidence": "The source contains two separate if __name__ == '__main__' blocks, each calling asyncio.run(main())."
+        }
+      ],
+      "actual_review": {
+        "file": "duplicate_entry.py",
+        "overall_assessment": "No issues found in the provided code.",
+        "findings": []
+      },
+      "verified_matches": {
+        
+      }
+    },
+    {
+      "case_id": "blocking_async_operation",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E002",
+          "category": "performance",
+          "severity": "high",
+          "claim": "Blocking sleep inside an asynchronous function",
+          "explanation": "time.sleep() blocks the event loop, preventing other asynchronous tasks from making progress during the sleep.",
+          "evidence": "The async function fetch_data() calls time.sleep(5) instead of an asynchronous sleep."
+        }
+      ],
+      "actual_review": {
+        "file": "blocking_async.py",
+        "overall_assessment": "The code is mostly correct but has a significant performance issue due to the blocking `time.sleep(5)` call.",
+        "findings": [
+          {
+            "id": "F001",
+            "category": "performance",
+            "severity": "high",
+            "claim": "The `time.sleep(5)` call in `fetch_data` is blocking and will cause the `main` function to block for 5 seconds.",
+            "explanation": "The `time.sleep(5)` call in the `fetch_data` function causes the function to pause for 5 seconds, which means the `main` function, which awaits `fetch_data()` twice, will also be blocked for 5 seconds. This is evident from the `time.sleep(5)` call in the `fetch_data` function.",
+            "evidence": "time.sleep(5)"
+          }
+        ]
+      },
+      "verified_matches": {
+        "F001": "E002"
+      }
+    },
+    {
+      "case_id": "hardcoded_secret",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E003",
+          "category": "security",
+          "severity": "high",
+          "claim": "Hardcoded API credential",
+          "explanation": "Credentials embedded in source code can be exposed through source control, logs, or distributed application files. Secrets should be supplied through a secure configuration mechanism.",
+          "evidence": "API_KEY is assigned a credential-like string directly in the source code."
+        }
+      ],
+      "actual_review": {
+        "file": "hardcoded_secret.py",
+        "overall_assessment": "No significant issues found in the provided code. The API key is hardcoded, which is a security concern, but the code does not contain any vulnerabilities or performance issues.",
+        "findings": [
+          {
+            "id": "F001",
+            "category": "security",
+            "severity": "high",
+            "claim": "The API key is hardcoded in the source code.",
+            "explanation": "The API key 'sk_test_EXAMPLE_NOT_A_REAL_SECRET' is hard-coded and not passed as an environment variable or configuration file, which makes it vulnerable to exposure in the source code. This could allow an attacker to obtain the API key and potentially use it to access the API.",
+            "evidence": "The API key is defined as a constant string in the code: `API_KEY = 'sk_test_EXAMPLE_NOT_A_REAL_SECRET'`."
+          }
+        ]
+      },
+      "verified_matches": {
+        "F001": "E003"
+      }
+    },
+    {
+      "case_id": "mutable_default_argument",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E004",
+          "category": "correctness",
+          "severity": "medium",
+          "claim": "Mutable list used as a default argument",
+          "explanation": "Default argument objects are created once when the function is defined. Calls that omit items therefore share the same list, allowing values from earlier calls to persist unexpectedly.",
+          "evidence": "The function signature uses items=[] and appends to that list."
+        }
+      ],
+      "actual_review": {
+        "file": "mutable_default.py",
+        "overall_assessment": "No issues found in the provided code.",
+        "findings": []
+      },
+      "verified_matches": {}
+    },
+    {
+      "case_id": "sql_injection",
+      "status": "success",
+      "expected_findings": [
+        {
+          "id": "E005",
+          "category": "security",
+          "severity": "high",
+          "claim": "SQL query constructed using unsanitized input",
+          "explanation": "Interpolating user-controlled input into SQL allows an attacker to alter the query. Parameterized queries should be used instead.",
+          "evidence": "The username variable is inserted directly into the SQL statement using an f-string."
+        }
+      ],
+      "actual_review": {
+        "file": "sql_injection.py",
+        "overall_assessment": "No immediate issues found in the provided code. However, the code is vulnerable to SQL injection attacks.",
+        "findings": [
+          {
+            "id": "F001",
+            "category": "security",
+            "severity": "high",
+            "claim": "The code is vulnerable to SQL injection attacks.",
+            "explanation": "The code uses a string interpolation to build the SQL query, which can be exploited by an attacker to inject malicious SQL commands. For example, if the `username` parameter is set to `' OR '1'='1`, the query would become `SELECT * FROM users WHERE username = '' OR '1'='1'`, which would return all users regardless of the actual username.",
+            "evidence": "The code uses f-string interpolation to build the SQL query."
+          }
+        ]
+      },
+      "verified_matches": {
+        "F001": "E005"
+      }
+    }
+  ]
+}
