@@ -11,6 +11,10 @@ from examples.product_validation import validate_product
         ({"name": "Keyboard", "price": None}, False),
         ({"name": "Keyboard", "price": -56.0}, False),
         ({"name": "Keyboard", "price": 0.0}, True),
+        ({"name": 12, "price": 56.10}, False),
+        ({"name": "Keyboard", "price": "56.10"}, False),
+        ({"name": "Keyboard", "price": 56}, True),
+        ({"name": "Keyboard", "price": True}, False),
     ],
     ids=[
         "valid-product",
@@ -19,6 +23,10 @@ from examples.product_validation import validate_product
         "missing-price",
         "negative-price",
         "zero-price",
+        "numeric-name",
+        "string-price",
+        "int-price",
+        "bool-price",
     ],
 )
 def test_validate_product(product, expected):

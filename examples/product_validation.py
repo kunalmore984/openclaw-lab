@@ -1,13 +1,9 @@
-
 def validate_product(product: dict) -> bool:
+    name = product.get("name")
+    if not isinstance(name, str) or not name:
+        return False
+    price = product.get("price")
+    if not isinstance(price, (float, int)) or isinstance(price, bool) or price < 0:
+        return False
 
-    if product.get("name") is None:
-        return False
-    if product.get("price") is None:
-        return False
-    if product.get("price") is None or product.get("price") < 0:
-        return False
-    if not product.get("name"):
-        return False
-    
     return True
